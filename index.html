@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Escala de Coroinhas · Novembro</title>
+<title>Escala de Coroinhas · Janeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -127,8 +127,8 @@ footer{font-size:.85rem;color:var(--muted);max-width:70ch}
   <header>
     <div>
       <div class="eyebrow">Paróquia · Coroinhas e acólitos</div>
-      <h1>Escala de Novembro 2026</h1>
-      <p>Todas as missas de 31 de outubro a 29 de novembro, com as funções de cada um. As missas da pessoa escolhida aparecem em azul.</p>
+      <h1>Escala de Janeiro 2027</h1>
+      <p>Todas as missas de 2 a 31 de janeiro, com as funções de cada um. As missas da pessoa escolhida aparecem em azul.</p>
     </div>
     <div class="picker">
       <label for="pessoa">Destacar a escala de</label>
@@ -152,7 +152,7 @@ footer{font-size:.85rem;color:var(--muted);max-width:70ch}
       <span><i class="sw"></i> <b id="lgname">Ana Rita</b> escalada</span>
       <span><i class="dot verde"></i> Tempo Comum</span>
       <span><i class="dot branco"></i> Solenidade / festa</span>
-      <span><i class="dot roxo"></i> Finados / Advento</span>
+      
     </div>
     <div class="cal-wrap" id="cal"></div>
     <p style="margin:0;font-size:.85rem;color:var(--muted)">Toque em uma missa para ver a equipe completa.</p>
@@ -169,7 +169,7 @@ footer{font-size:.85rem;color:var(--muted);max-width:70ch}
     <div class="agenda" id="agenda"></div>
   </section>
 
-  <footer>“Cerimoniário escalado” indica que a função fica com o cerimoniário daquela missa; “a definir” é uma função que veio em branco na escala. As missas das 9h30 dos dias 8, 15, 22 e 29 são em Santo Expedito (dia 29 é Celebração da Palavra, sem sino). Nomes padronizados: Luis Felipe → Luis, Alice Helena → Alice H, Alice Reis → Alice R, Giovana → Giovanna, Ana Laura → Anna Laura, Anita → Anitta. “Sophia” foi mantida separada de Sophia Trombela, porque as duas aparecem juntas na missa de 15/11 às 7h30.</footer>
+  <footer>“Cerimoniário escalado” indica que a função fica com o cerimoniário daquela missa. Os dias 2, 3, 9 e 10 são da Epifania e do Batismo do Senhor, com turiferário e naveteiro; a partir do dia 16, Tempo Comum.</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -177,30 +177,29 @@ footer{font-size:.85rem;color:var(--muted);max-width:70ch}
 const ESC = "(cerimoniário escalado)";
 const VAZIO = "(a definir)";
 const M = [
- {d:"2026-10-31",t:"19:00",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Larissa"],Naveta:["Alice H"],Missal:["Gregório"],Credência:["Stephanie"],Sino:["Vitor"],Cruz:["Kevilly"],Lavabos:["Enzo","Sofia"]}},
- {d:"2026-11-01",t:"07:30",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Ana Clara"],Naveta:["Alice R"],Missal:["Danilly"],Credência:["Giovanna"],Sino:["Gabriel"],Cruz:["Isabella"],Lavabos:["Emily","João Vitor"]}},
- {d:"2026-11-01",t:"09:30",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Milena"],Turíbulo:["Milena"],Naveta:["Ana Rita"],Missal:["Carlos"],Credência:["Vinicius"],Sino:["João Francisco"],Cruz:["Davi"],Lavabos:["Melissa","João Gabriel"]}},
- {d:"2026-11-01",t:"19:00",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Larissa"],Turíbulo:["Sophia Trombela"],Naveta:["Vitor"],Missal:["Mariana"],Credência:["Anna Laura"],Sino:["Anitta"],Cruz:["Henrique"],Lavabos:["Ana Beatriz","Sara"]}},
- {d:"2026-11-02",t:"19:30",c:"Finados",lit:"roxo",r:{Cerimoniário:["Sophia Trombela","Luis"],Turíbulo:["Ana Clara"],Naveta:["Davi"],Missal:["Gregório"],Credência:["Giovanna"],Sino:["Henrique"],Cruz:["Lucca"],Lavabos:["Melissa","Ana Beatriz"]}},
- {d:"2026-11-07",t:"19:00",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Larissa"],Missal:["Anna Laura"],Credência:["Gregório"],Sino:["Eva Maria"],Cruz:["Maria Eva"],Lavabos:["Anitta","João Francisco"]}},
- {d:"2026-11-08",t:"07:30",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Sophia Trombela"],Missal:["Stephanie"],Credência:["Giovanna"],Sino:["Emily"],Cruz:["Enzo"],Lavabos:["Isabella","João Vitor"]}},
- {d:"2026-11-08",t:"09:30",c:"32º Domingo do Tempo Comum",loc:"Santo Expedito",lit:"verde",r:{Cerimoniário:["Milena"],Missal:["Mariana"],Credência:["Sophia"],Sino:["Davi"],Cruz:["Kevilly"],Lavabos:["Melissa","Alice R"]}},
- {d:"2026-11-08",t:"19:00",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Ana Clara"],Missal:["Vinicius"],Credência:["Carlos"],Sino:["Vitor"],Cruz:["Lucca"],Lavabos:["Alice H","João Gabriel"]}},
- {d:"2026-11-14",t:"19:00",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Luis"],Missal:["Giovanna"],Credência:["Anna Laura"],Sino:["Alice H"],Cruz:["João Gabriel"],Lavabos:["Ana Beatriz","Henrique"]}},
- {d:"2026-11-15",t:"07:30",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Sophia Trombela"],Missal:["Gregório"],Credência:["Sophia"],Sino:["Sofia"],Cruz:["João Vitor"],Lavabos:["Ana Rita","João Francisco"]}},
- {d:"2026-11-15",t:"09:30",c:"33º Domingo do Tempo Comum",loc:"Santo Expedito",lit:"verde",r:{Cerimoniário:["Ana Clara"],Missal:["Mariana"],Credência:["Stephanie"],Sino:["Isabella"],Cruz:["Vitor"],Lavabos:["Enzo","João Francisco"]}},
- {d:"2026-11-15",t:"19:00",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:[VAZIO],Missal:["Vinicius"],Credência:["Carlos"],Sino:["Davi"],Cruz:["Melissa"],Lavabos:["Eva Maria","Maria Eva"]}},
- {d:"2026-11-21",t:"19:00",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Mariana"],Naveta:["Kevilly"],Missal:["Carlos"],Credência:["Vinicius"],Sino:["Henrique"],Cruz:["Ana Beatriz"],Lavabos:["João Vitor","João Francisco"]}},
- {d:"2026-11-22",t:"07:30",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Larissa"],Turíbulo:["Anna Laura"],Naveta:["Alice H"],Missal:["Danilly"],Credência:["Gregório"],Sino:["Anitta"],Cruz:["Gabriel"],Lavabos:["Isabella","Emily"]}},
- {d:"2026-11-22",t:"09:30",c:"Cristo Rei do Universo",loc:"Santo Expedito",lit:"branco",r:{Cerimoniário:["Milena"],Turíbulo:["Larissa"],Naveta:["Melissa"],Missal:["Stephanie"],Credência:[VAZIO],Sino:["Kevilly"],Cruz:["Davi"],Lavabos:["Enzo","Davi"]}},
- {d:"2026-11-22",t:"19:00",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Sophia"],Turíbulo:["Ana Clara"],Naveta:["Vitor"],Missal:["Sophia"],Credência:[ESC],Sino:["Sofia"],Cruz:["Lucca"],Lavabos:["Helena","Sofia"]}},
- {d:"2026-11-28",t:"19:00",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Milena"],Missal:["Danilly"],Credência:["Gregório"],Sino:["Alice R"],Cruz:["Alice H"],Lavabos:["Gabriel","Anitta"]}},
- {d:"2026-11-29",t:"07:30",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Luis"],Missal:["Vinicius"],Credência:["Gregório"],Sino:["João Vitor"],Cruz:["João Francisco"],Lavabos:["João Gabriel","Vitor"]}},
- {d:"2026-11-29",t:"09:30",c:"Celebração da Palavra",loc:"Santo Expedito",lit:"roxo",r:{Cerimoniário:["Larissa"],Missal:["Anna Laura"],Credência:["Sophia"],Cruz:["Melissa"],Lavabos:["Davi","Sofia"]}},
- {d:"2026-11-29",t:"19:00",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Ana Clara"],Missal:["Stephanie"],Credência:["Mariana"],Sino:["Isabella"],Cruz:["Enzo"],Lavabos:["Ana Rita","Sara"]}}
+ {d:"2027-01-02",t:"19:00",c:"Epifania do Senhor",lit:"branco",r:{"Cerimoniário":["Ana Clara"],"Turiferário":["Luis"],"Naveteiro":["Ana Beatriz"],"Librífero":["Stephanie"],"Credência":[ESC],"Sino":["Henrique"],"Cruz":["João Vitor"],"Lavabos":["João Vitor","Lucca"]}},
+ {d:"2027-01-03",t:"07:30",c:"Epifania do Senhor",lit:"branco",r:{"Cerimoniário":["Larissa","Luis"],"Turiferário":["Carlos"],"Naveteiro":["João Gabriel"],"Librífero":["Vinícius"],"Credência":[ESC],"Sino":["Alice Helena"],"Cruz":["Ana Beatriz"],"Lavabos":["Alice Reis","Henrique"]}},
+ {d:"2027-01-03",t:"09:30",c:"Epifania do Senhor",lit:"branco",r:{"Cerimoniário":["Milena","Sophia"],"Turiferário":["Vinícius"],"Naveteiro":["Helena"],"Librífero":["Carlos"],"Credência":[ESC],"Sino":["Kevilly"],"Cruz":["Sara"],"Lavabos":["João Francisco","Sara"]}},
+ {d:"2027-01-03",t:"19:00",c:"Epifania do Senhor",lit:"branco",r:{"Cerimoniário":["Milena","Larissa"],"Turiferário":["Sophia"],"Naveteiro":["Davi"],"Librífero":[ESC],"Credência":[ESC],"Sino":["Sofia"],"Cruz":["Maria Eva"],"Lavabos":["Melissa","Eva Maria"]}},
+ {d:"2027-01-09",t:"19:00",c:"Batismo do Senhor",lit:"branco",r:{"Cerimoniário":["Milena"],"Turiferário":["Mariana"],"Naveteiro":["Alice Reis"],"Librífero":["Danilly"],"Credência":[ESC],"Sino":["Alice Helena"],"Cruz":["Gabriel"],"Lavabos":["Kevilly","Isabella"]}},
+ {d:"2027-01-10",t:"07:30",c:"Batismo do Senhor",lit:"branco",r:{"Cerimoniário":["Sophia"],"Turiferário":["Gregório"],"Naveteiro":["Eva Maria"],"Librífero":["Anna Laura"],"Credência":[ESC],"Sino":["João Francisco"],"Cruz":["Maria Eva"],"Lavabos":["Emilly","Helena"]}},
+ {d:"2027-01-10",t:"09:30",c:"Batismo do Senhor",lit:"branco",r:{"Cerimoniário":["Larissa"],"Turiferário":["Carlos"],"Naveteiro":["João Gabriel"],"Librífero":["Vinícius"],"Credência":[ESC],"Sino":["João Vitor"],"Cruz":["Sara"],"Lavabos":["Vitor","Sara"]}},
+ {d:"2027-01-10",t:"19:00",c:"Batismo do Senhor",lit:"branco",r:{"Cerimoniário":["Sophia","Milena"],"Turiferário":["Danilly"],"Naveteiro":["Melissa"],"Librífero":["Gregório"],"Credência":[ESC],"Sino":["Davi"],"Cruz":["João Vitor"],"Lavabos":["Sofia","Gabriel"]}},
+ {d:"2027-01-16",t:"19:00",c:"2º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Larissa"],"Librífero":["Anna Laura"],"Credência":["Stephanie"],"Sino":["Lucca"],"Cruz":["Anita"],"Lavabos":["Maria Eva","Eva Maria"]}},
+ {d:"2027-01-17",t:"07:30",c:"2º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Ana Clara"],"Librífero":["Mariana"],"Credência":["Gregório"],"Sino":["Isabella"],"Cruz":["Kevilly"],"Lavabos":["João Francisco","Alice Helena"]}},
+ {d:"2027-01-17",t:"09:30",c:"2º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Milena"],"Librífero":["Gregório"],"Credência":[ESC],"Sino":["Alice Reis"],"Cruz":["Davi"],"Lavabos":["Melissa","Davi"]}},
+ {d:"2027-01-17",t:"19:00",c:"2º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Sophia"],"Librífero":["Vinícius"],"Credência":["Carlos"],"Sino":["Vitor"],"Cruz":["João Vitor"],"Lavabos":["Sara","Ana Rita"]}},
+ {d:"2027-01-23",t:"19:00",c:"3º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Sophia"],"Librífero":["Danilly"],"Credência":["Gregório"],"Sino":["Gabriel"],"Cruz":["Anita"],"Lavabos":["Davi","Melissa"]}},
+ {d:"2027-01-24",t:"07:30",c:"3º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Larissa"],"Librífero":["Carlos"],"Credência":["Vinícius"],"Sino":["Alice Reis"],"Cruz":["Ana Rita"],"Lavabos":["Isabella","Emilly"]}},
+ {d:"2027-01-24",t:"09:30",c:"3º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Luis"],"Librífero":["Anna Laura"],"Credência":[ESC],"Sino":["Ana Beatriz"],"Cruz":["Henrique"],"Lavabos":["Alice Helena","Sara"]}},
+ {d:"2027-01-24",t:"19:00",c:"3º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Ana Clara"],"Librífero":["Mariana"],"Credência":[ESC],"Sino":["Maria Eva"],"Cruz":["Eva Maria"],"Lavabos":["João Vitor","Vitor"]}},
+ {d:"2027-01-30",t:"19:00",c:"4º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Ana Clara"],"Librífero":["Vinícius"],"Credência":["Carlos"],"Sino":["Davi"],"Cruz":["Melissa"],"Lavabos":["Lucca","Emilly"]}},
+ {d:"2027-01-31",t:"07:30",c:"4º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Sophia"],"Librífero":["Gregório"],"Credência":["Anna Laura"],"Sino":["Alice Helena"],"Cruz":["Sofia"],"Lavabos":["Helena","Ana Rita"]}},
+ {d:"2027-01-31",t:"09:30",c:"4º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Milena"],"Librífero":["Carlos"],"Credência":["Vinícius"],"Sino":["Sara"],"Cruz":["Vitor"],"Lavabos":["Isabella","João Gabriel"]}},
+ {d:"2027-01-31",t:"19:00",c:"4º Domingo do Tempo Comum",lit:"verde",r:{"Cerimoniário":["Luis"],"Librífero":["Danilly"],"Credência":["Mariana"],"Sino":["Gabriel"],"Cruz":["João Vitor"],"Lavabos":["Ana Beatriz","Henrique"]}}
 ];
 M.forEach((m,i)=>m.id="m"+i);
-const ORDER=["Cerimoniário","Turíbulo","Naveta","Tochas","Missal","Credência","Sino","Cruz","Lavabos"];
+const ORDER=["Cerimoniário","Turiferário","Naveteiro","Librífero","Credência","Sino","Cruz","Lavabos"];
 const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const DOWL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const MON=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -247,12 +246,12 @@ function renderFocus(){
 }
 
 function renderCal(){
-  const start=new Date(2026,9,25), end=new Date(2026,11,5);
+  const start=new Date(2026,11,27), end=new Date(2027,1,6);
   let h=`<div class="grid" role="grid">`+DOW.map(d=>`<div class="dow">${d}</div>`).join("");
   let lastMonth=null;
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const s=ymd(d); const ms=M.filter(m=>m.d===s);
-    const inRange=s>="2026-10-31"&&s<="2026-11-30";
+    const inRange=s>="2027-01-01"&&s<="2027-01-31";
     const hasMe=ms.some(m=>rolesOf(m,person).length);
     const lbl=(d.getDate()===1)?`${d.getDate()} ${MON[d.getMonth()]}`:d.getDate();
     h+=`<div class="day${inRange?"":" out"}${s===todayS?" today":""}${hasMe?" hasme":""}"><span class="num">${lbl}</span>`+
@@ -299,24 +298,24 @@ function buildPDF(){
   const fill=c=>doc.setFillColor(...c), ink=c=>doc.setTextColor(...c), draw=c=>doc.setDrawColor(...c);
   const font=(st,sz)=>{doc.setFont("helvetica",st);doc.setFontSize(sz);};
   // cabeçalho
-  ink(C.muted);font("bold",8);doc.text("ESCALA DE COROINHAS E ACÓLITOS · NOVEMBRO 2026",mx,12);
+  ink(C.muted);font("bold",8);doc.text("ESCALA DE COROINHAS E ACÓLITOS · JANEIRO 2027",mx,12);
   ink(C.ink);font("bold",20);doc.text(person,mx,21);
   font("normal",10);ink(C.muted);
   doc.text(mine.length? `${mine.length} ${mine.length===1?"missa":"missas"} na escala, destacadas em azul. Detalhes de cada missa na página 2.`:"Sem missas nesta escala.",mx,27);
   // legenda
   let lx=W-mx; font("normal",8);
-  [["Finados / Advento","roxo"],["Solenidade / festa","branco"],["Tempo Comum","verde"]].forEach(([t,k])=>{
+  [["Solenidade / festa","branco"],["Tempo Comum","verde"]].forEach(([t,k])=>{
     const tw=doc.getTextWidth(t); lx-=tw; ink(C.muted); doc.text(t,lx,26); lx-=3.2; fill(C.lit[k]); doc.circle(lx,25.1,1.1,"F"); lx-=6;});
   const lt=person+" escalada(o)"; font("bold",8); const tw=doc.getTextWidth(lt); lx-=tw; ink(C.hl); doc.text(lt,lx,26); lx-=4.5; fill(C.hl); doc.roundedRect(lx,23.6,3.2,3.2,.6,.6,"F");
   // grade
-  const top=32, dowH=6, cols=7, cw=(W-2*mx)/cols, start=new Date(2026,9,25), weeks=6, ch=(H-top-dowH-10)/weeks;
+  const top=32, dowH=6, cols=7, cw=(W-2*mx)/cols, start=new Date(2026,11,27), weeks=6, ch=(H-top-dowH-10)/weeks;
   font("bold",7.5); ink(C.muted);
   DOWL.forEach((d,i)=>doc.text(d.toUpperCase(),mx+i*cw+2,top+4.2));
   draw(C.line); doc.setLineWidth(.2);
   for(let w=0;w<weeks;w++)for(let i=0;i<cols;i++){
     const d=new Date(start); d.setDate(d.getDate()+w*7+i); const s=ymd(d);
     const x=mx+i*cw, y=top+dowH+w*ch;
-    const inRange=s>="2026-10-31"&&s<="2026-11-30";
+    const inRange=s>="2027-01-01"&&s<="2027-01-31";
     const ms=M.filter(m=>m.d===s), meMs=ms.filter(m=>rolesOf(m,person).length), others=ms.filter(m=>!rolesOf(m,person).length);
     if(!inRange){fill(C.out);doc.rect(x,y,cw,ch,"F");}
     else if(meMs.length){fill(C.soft);doc.rect(x,y,cw,ch,"F");}
@@ -379,14 +378,22 @@ document.getElementById("printBtn").addEventListener("click",async()=>{
   const btn=document.getElementById("printBtn"), msg=document.getElementById("printMsg");
   msg.textContent="";
   const dl=dlPromise?await dlPromise.catch(()=>null):null;
-  if(!dl||!window.jspdf){ window.print(); return; }
+  if(!window.jspdf){ window.print(); return; }
   btn.disabled=true; msg.textContent="Gerando PDF…";
+  const filename=`Escala-Janeiro-${slug(person)}.pdf`;
   try{
     const data=buildPDF();
-    await dl.save({filename:`Escala-Novembro-${slug(person)}.pdf`,data});
+    if(dl){
+      await dl.save({filename,data});
+    }else{
+      const url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));
+      const a=document.createElement("a"); a.href=url; a.download=filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
     msg.textContent="PDF salvo. Abra o arquivo e mande imprimir.";
   }catch(e){
-    msg.textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível gerar o PDF aqui. Tente de novo em instantes.";
+    msg.textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível gerar o PDF. Tente de novo em instantes.";
   }finally{btn.disabled=false;}
 });
 function renderAll(){renderFocus();renderCal();renderAgenda();}
