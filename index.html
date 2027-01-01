@@ -112,13 +112,41 @@ footer{font-size:.85rem;color:var(--muted);max-width:70ch}
 .printbtn:hover{filter:brightness(1.08)}
 .printbtn:disabled{opacity:.6;cursor:wait}
 .printmsg{font-size:.8rem;color:var(--muted);max-width:30ch;min-height:1em}
+#printSheet{display:none}
 @media print{
-  .picker,.toggle,#ah,#ah+*,.agenda,footer,.cal-wrap+p{display:none!important}
-  body{background:#fff;color:#000}
-  .wrap{padding-block:0;gap:16px}
-  .fcard,.grid{break-inside:avoid}
-  .chip.me,.frole,.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .day.hasme{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4 landscape;margin:9mm}
+  html,body{background:#fff!important;color:#1d2621!important;padding:0!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block;font-family:var(--body);color:#1d2621;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-page{break-after:page;display:flex;flex-direction:column;gap:3mm}
+  .ps-page:last-child{break-after:auto}
+  .ps-eyebrow{font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:#5d6a62;font-weight:700}
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+  .ps-name{font-family:var(--display);font-size:22pt;font-weight:800;line-height:1.05}
+  .ps-sub{font-size:9.5pt;color:#5d6a62}
+  .ps-legend{display:flex;gap:4mm;font-size:8pt;color:#5d6a62;align-items:center}
+  .ps-legend i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;margin-right:1.2mm;vertical-align:middle}
+  .ps-legend .sq{border-radius:.6mm;background:#1f4fb5}
+  .ps-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:.3mm solid #cdd5d0;border-left:.3mm solid #cdd5d0}
+  .ps-dow{font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d6a62;padding:1mm 1.5mm;border-right:.3mm solid #cdd5d0;border-bottom:.3mm solid #cdd5d0}
+  .ps-day{height:26mm;padding:1.2mm;border-right:.3mm solid #cdd5d0;border-bottom:.3mm solid #cdd5d0;display:flex;flex-direction:column;gap:.8mm;overflow:hidden}
+  .ps-day.out{background:#f3f5f2}.ps-day.out .ps-num{color:#aab2ad}
+  .ps-day.me{background:#e3ebfb}
+  .ps-top{display:flex;justify-content:space-between;align-items:center}
+  .ps-num{font-weight:700;font-size:9pt}
+  .ps-dot{width:2.2mm;height:2.2mm;border-radius:50%}
+  .ps-mass{background:#1f4fb5;color:#fff;border-radius:1mm;padding:.8mm 1.4mm;line-height:1.15}
+  .ps-mass b{font-size:9pt;display:block}.ps-mass span{font-size:6.8pt}
+  .ps-others{margin-top:auto;font-size:7pt;color:#5d6a62}
+  .ps-foot{font-size:7pt;color:#5d6a62}
+  .ps-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;align-items:start}
+  .ps-card{border:.5mm solid #1f4fb5;background:#e3ebfb;border-radius:2mm;padding:3mm;break-inside:avoid;display:flex;flex-direction:column;gap:1.6mm}
+  .ps-card h3{margin:0;display:flex;justify-content:space-between;font-size:12pt;font-family:var(--body)}
+  .ps-cele{font-size:8pt;color:#5d6a62}
+  .ps-role{background:#1f4fb5;color:#fff;border-radius:1.2mm;padding:1.2mm 2mm;font-weight:700;font-size:10pt}
+  .ps-role small{display:block;font-size:6pt;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .ps-team{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;font-size:8.5pt;margin:0}
+  .ps-team dt{color:#5d6a62}.ps-team dd{margin:0}.ps-team .hit{color:#1f4fb5;font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){.mass.flash{animation:none;box-shadow:0 0 0 3px var(--hl)}}
 </style>
@@ -378,26 +406,56 @@ document.getElementById("printBtn").addEventListener("click",async()=>{
   const btn=document.getElementById("printBtn"), msg=document.getElementById("printMsg");
   msg.textContent="";
   const dl=dlPromise?await dlPromise.catch(()=>null):null;
-  if(!window.jspdf){ window.print(); return; }
+  if(!dl){ buildPrintSheet(); window.print(); return; }
+  if(!window.jspdf){ msg.textContent="Não foi possível gerar o PDF aqui."; return; }
   btn.disabled=true; msg.textContent="Gerando PDF…";
-  const filename=`Escala-Janeiro-${slug(person)}.pdf`;
   try{
-    const data=buildPDF();
-    if(dl){
-      await dl.save({filename,data});
-    }else{
-      const url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));
-      const a=document.createElement("a"); a.href=url; a.download=filename;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }
+    await dl.save({filename:`Escala-${slug(printRange().label)}-${slug(person)}.pdf`,data:buildPDF()});
     msg.textContent="PDF salvo. Abra o arquivo e mande imprimir.";
   }catch(e){
     msg.textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível gerar o PDF. Tente de novo em instantes.";
   }finally{btn.disabled=false;}
 });
+/* ---------- Folha de impressão ---------- */
+const MONF=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const LITC={verde:"#2f6b45",branco:"#c9a227",roxo:"#6b4a9a"};
+function printRange(){
+  const last=pd(M[M.length-1].d), y=last.getFullYear(), mo=last.getMonth();
+  const monthStart=new Date(y,mo,1), monthEnd=new Date(y,mo+1,0);
+  const first=pd(M[0].d); const from=first<monthStart?first:monthStart;
+  const start=new Date(from); start.setDate(start.getDate()-start.getDay());
+  const end=new Date(monthEnd); end.setDate(end.getDate()+(6-end.getDay()));
+  return {from:ymd(from),to:ymd(monthEnd),start,end,label:`${MONF[mo]} ${y}`};
+}
+function buildPrintSheet(){
+  let el=document.getElementById("printSheet");
+  if(!el){el=document.createElement("div");el.id="printSheet";el.setAttribute("aria-hidden","true");document.body.appendChild(el);}
+  const R=printRange(), mine=M.filter(m=>rolesOf(m,person).length);
+  const name=esc(person);
+  let cal=DOWL.map(d=>`<div class="ps-dow">${d}</div>`).join("");
+  for(let d=new Date(R.start);d<=R.end;d.setDate(d.getDate()+1)){
+    const s=ymd(d), ms=M.filter(m=>m.d===s), meMs=ms.filter(m=>rolesOf(m,person).length), others=ms.filter(m=>!rolesOf(m,person).length);
+    const inR=s>=R.from&&s<=R.to;
+    cal+=`<div class="ps-day${inR?"":" out"}${meMs.length?" me":""}"><div class="ps-top"><span class="ps-num">${d.getDate()===1?d.getDate()+" "+MON[d.getMonth()]:d.getDate()}</span>${ms.length?`<i class="ps-dot" style="background:${LITC[ms[0].lit]}"></i>`:""}</div>`+
+      meMs.map(m=>`<div class="ps-mass"><b>${hm(m.t)}</b><span>${rolesOf(m,person).join(" e ")}${m.loc?" · "+esc(m.loc):""}</span></div>`).join("")+
+      (others.length?`<div class="ps-others">${others.map(m=>hm(m.t)).join(" · ")}</div>`:"")+`</div>`;
+  }
+  const cards=mine.map(m=>{const d=pd(m.d);
+    return `<div class="ps-card"><h3><span>${DOWL[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}</span><span>${hm(m.t)}</span></h3>
+      <div class="ps-cele">${esc(m.c)}${m.loc?" · "+esc(m.loc):""}</div>
+      <div class="ps-role"><small>Função</small>${rolesOf(m,person).join(" e ")}</div>
+      <dl class="ps-team">${ORDER.filter(r=>m.r[r]).map(r=>`<dt>${r}</dt><dd>${m.r[r].map(n=>n===ESC?"cerimoniário escalado":n===VAZIO?"a definir":n===person?`<span class="hit">${esc(n)}</span>`:esc(n)).join(", ")}</dd>`).join("")}</dl></div>`}).join("");
+  el.innerHTML=`<section class="ps-page">
+      <div class="ps-head"><div><div class="ps-eyebrow">Escala de coroinhas e acólitos · ${R.label}</div><div class="ps-name">${name}</div>
+      <div class="ps-sub">${mine.length?`${mine.length} ${mine.length===1?"missa":"missas"} na escala, destacadas em azul.${mine.length?" Equipe de cada missa na página 2.":""}`:"Sem missas nesta escala."}</div></div>
+      <div class="ps-legend"><span><i class="sq"></i>${name} escalada(o)</span><span><i style="background:${LITC.verde}"></i>Tempo Comum</span><span><i style="background:${LITC.branco}"></i>Solenidade / festa</span><span><i style="background:${LITC.roxo}"></i>Advento / Quaresma</span></div></div>
+      <div class="ps-grid">${cal}</div>
+      <div class="ps-foot">Horários em cinza: outras missas do dia, sem ${name}.</div></section>`+
+    (mine.length?`<section class="ps-page"><div class="ps-eyebrow">Detalhes · ${name}</div><div class="ps-name" style="font-size:16pt">Equipe de cada missa</div><div class="ps-cards">${cards}</div></section>`:"");
+}
 function renderAll(){renderFocus();renderCal();renderAgenda();}
 renderAll();
+window.addEventListener("beforeprint",buildPrintSheet);
 </script>
 
 </body></html>
