@@ -1,0 +1,396 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Escala de Coroinhas · Novembro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: destaque da pessoa no topo → calendário do mês → agenda completa por dia */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#1d2621; --muted:#5d6a62; --line:#d9e0db;
+  --green:#2f6b45; --hl:#1f4fb5; --hl-soft:#e3ebfb; --hl-fg:#ffffff;
+  --white-lit:#c9a227; --violet:#6b4a9a; --faded:#a9b3ad;
+  --display:"Alegreya", Georgia, "Times New Roman", serif;
+  --body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131915; --surface:#1b231e; --fg:#e6ece8; --muted:#9aa8a0; --line:#2c3831;
+  --green:#6fbf8b; --hl:#7ea6ff; --hl-soft:#1d2a47; --hl-fg:#0d1530;
+  --white-lit:#e0bf55; --violet:#b39ae0; --faded:#55605a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131915; --surface:#1b231e; --fg:#e6ece8; --muted:#9aa8a0; --line:#2c3831;
+  --green:#6fbf8b; --hl:#7ea6ff; --hl-soft:#1d2a47; --hl-fg:#0d1530;
+  --white-lit:#e0bf55; --violet:#b39ae0; --faded:#55605a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:16px;padding-block:28px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800}
+h2{font-size:1.5rem;font-weight:700}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+header p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.picker{display:flex;flex-direction:column;gap:4px}
+.picker label{font-size:.8rem;color:var(--muted);font-weight:700}
+select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);min-width:200px}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+
+/* destaque */
+.focus{display:flex;flex-direction:column;gap:14px}
+.focus-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.count{font-family:var(--display);font-size:1.1rem;color:var(--hl);font-weight:700}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.fcard{background:var(--hl-soft);border:1px solid var(--hl);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fdate{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fdate b{font-family:var(--display);font-size:1.35rem}
+.fdate span{font-variant-numeric:tabular-nums;font-weight:700}
+.fcele{font-size:.9rem;color:var(--muted);margin-top:-6px}
+.frole{background:var(--hl);color:var(--hl-fg);border-radius:8px;padding:8px 12px;font-weight:700;font-size:1.05rem}
+.frole small{display:block;font-weight:500;font-size:.75rem;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+.when{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hl)}
+.empty{color:var(--muted);font-style:italic}
+
+/* roles list */
+.roles{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:.92rem}
+.roles dt{color:var(--muted)}
+.roles dd{margin:0;min-width:0}
+.me{color:var(--hl);font-weight:700}
+.esc{color:var(--muted);font-style:italic}
+
+/* calendário */
+.cal-wrap{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.verde{background:var(--green)} .dot.branco{background:var(--white-lit)} .dot.roxo{background:var(--violet)}
+.sw{width:14px;height:14px;border-radius:4px;background:var(--hl);display:inline-block}
+.month{font-family:var(--display);font-size:1.15rem;font-weight:700;margin:6px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--surface);border-radius:10px;overflow:hidden}
+.dow{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day{min-height:104px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.day.out{background:var(--bg)}
+.day.out .num{color:var(--faded)}
+.day.today .num{background:var(--fg);color:var(--bg);border-radius:999px;padding:0 7px}
+.num{font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;align-self:flex-start}
+.day.hasme{background:var(--hl-soft)}
+.chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:.78rem;padding:2px 5px;border-radius:5px;border:1px solid var(--line);background:var(--surface);font-variant-numeric:tabular-nums;min-width:0}
+.chip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{border-color:var(--fg)}
+.chip:focus-visible{outline:2px solid var(--hl)}
+.chip.me{background:var(--hl);border-color:var(--hl);color:var(--hl-fg);font-weight:700}
+.chip.me .dot{box-shadow:0 0 0 2px var(--hl-fg)}
+
+/* agenda */
+.toggle{display:flex;gap:6px;flex-wrap:wrap}
+.toggle button{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.agenda{display:flex;flex-direction:column;gap:22px}
+.dgroup{display:grid;grid-template-columns:110px 1fr;gap:14px}
+.dlabel{font-family:var(--display)}
+.dlabel b{display:block;font-size:1.6rem;line-height:1}
+.dlabel span{color:var(--muted);font-size:.9rem}
+.masses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;min-width:0}
+.mass{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;scroll-margin-top:20px}
+.mass.me{border:2px solid var(--hl);background:var(--hl-soft)}
+.mass.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mtime{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.mtitle{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--hl);color:var(--hl-fg);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.past{opacity:.55}
+footer{font-size:.85rem;color:var(--muted);max-width:70ch}
+@media (max-width:640px){
+  .day{min-height:70px;padding:3px}
+  .chip{font-size:.66rem;padding:1px 3px;gap:3px}
+  .chip .lbl .full{display:none}
+  .dot{width:7px;height:7px}
+  .dow{padding:4px;font-size:.62rem;letter-spacing:.04em}
+  .dgroup{grid-template-columns:1fr;gap:8px}
+  .dlabel b{display:inline;font-size:1.3rem;margin-right:6px}
+}
+.printbtn{font:inherit;font-weight:700;margin-top:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--hl);background:var(--hl);color:var(--hl-fg);cursor:pointer}
+.printbtn:hover{filter:brightness(1.08)}
+.printbtn:disabled{opacity:.6;cursor:wait}
+.printmsg{font-size:.8rem;color:var(--muted);max-width:30ch;min-height:1em}
+@media print{
+  .picker,.toggle,#ah,#ah+*,.agenda,footer,.cal-wrap+p{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{padding-block:0;gap:16px}
+  .fcard,.grid{break-inside:avoid}
+  .chip.me,.frole,.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .day.hasme{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){.mass.flash{animation:none;box-shadow:0 0 0 3px var(--hl)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Paróquia · Coroinhas e acólitos</div>
+      <h1>Escala de Novembro 2026</h1>
+      <p>Todas as missas de 31 de outubro a 29 de novembro, com as funções de cada um. As missas da pessoa escolhida aparecem em azul.</p>
+    </div>
+    <div class="picker">
+      <label for="pessoa">Destacar a escala de</label>
+      <select id="pessoa"></select>
+      <button type="button" id="printBtn" class="printbtn">Imprimir calendário da <span id="pname">Ana Rita</span></button>
+      <span id="printMsg" class="printmsg" role="status"></span>
+    </div>
+  </header>
+
+  <section class="focus" aria-labelledby="fh">
+    <div class="focus-head">
+      <h2 id="fh">Missas da <span id="fname">Ana Rita</span></h2>
+      <span class="count" id="fcount"></span>
+    </div>
+    <div class="fcards" id="fcards"></div>
+  </section>
+
+  <section aria-labelledby="ch" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="ch">Calendário</h2>
+    <div class="legend">
+      <span><i class="sw"></i> <b id="lgname">Ana Rita</b> escalada</span>
+      <span><i class="dot verde"></i> Tempo Comum</span>
+      <span><i class="dot branco"></i> Solenidade / festa</span>
+      <span><i class="dot roxo"></i> Finados / Advento</span>
+    </div>
+    <div class="cal-wrap" id="cal"></div>
+    <p style="margin:0;font-size:.85rem;color:var(--muted)">Toque em uma missa para ver a equipe completa.</p>
+  </section>
+
+  <section aria-labelledby="ah" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="ah">Todas as missas</h2>
+      <div class="toggle" role="group" aria-label="Filtro">
+        <button type="button" id="fAll" aria-pressed="true">Todas</button>
+        <button type="button" id="fMe" aria-pressed="false">Só as da <span id="tname">Ana Rita</span></button>
+      </div>
+    </div>
+    <div class="agenda" id="agenda"></div>
+  </section>
+
+  <footer>“Cerimoniário escalado” indica que a função fica com o cerimoniário daquela missa; “a definir” é uma função que veio em branco na escala. As missas das 9h30 dos dias 8, 15, 22 e 29 são em Santo Expedito (dia 29 é Celebração da Palavra, sem sino). Nomes padronizados: Luis Felipe → Luis, Alice Helena → Alice H, Alice Reis → Alice R, Giovana → Giovanna, Ana Laura → Anna Laura, Anita → Anitta. “Sophia” foi mantida separada de Sophia Trombela, porque as duas aparecem juntas na missa de 15/11 às 7h30.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const ESC = "(cerimoniário escalado)";
+const VAZIO = "(a definir)";
+const M = [
+ {d:"2026-10-31",t:"19:00",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Larissa"],Naveta:["Alice H"],Missal:["Gregório"],Credência:["Stephanie"],Sino:["Vitor"],Cruz:["Kevilly"],Lavabos:["Enzo","Sofia"]}},
+ {d:"2026-11-01",t:"07:30",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Ana Clara"],Naveta:["Alice R"],Missal:["Danilly"],Credência:["Giovanna"],Sino:["Gabriel"],Cruz:["Isabella"],Lavabos:["Emily","João Vitor"]}},
+ {d:"2026-11-01",t:"09:30",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Milena"],Turíbulo:["Milena"],Naveta:["Ana Rita"],Missal:["Carlos"],Credência:["Vinicius"],Sino:["João Francisco"],Cruz:["Davi"],Lavabos:["Melissa","João Gabriel"]}},
+ {d:"2026-11-01",t:"19:00",c:"Todos os Santos (Solenidade)",lit:"branco",r:{Cerimoniário:["Larissa"],Turíbulo:["Sophia Trombela"],Naveta:["Vitor"],Missal:["Mariana"],Credência:["Anna Laura"],Sino:["Anitta"],Cruz:["Henrique"],Lavabos:["Ana Beatriz","Sara"]}},
+ {d:"2026-11-02",t:"19:30",c:"Finados",lit:"roxo",r:{Cerimoniário:["Sophia Trombela","Luis"],Turíbulo:["Ana Clara"],Naveta:["Davi"],Missal:["Gregório"],Credência:["Giovanna"],Sino:["Henrique"],Cruz:["Lucca"],Lavabos:["Melissa","Ana Beatriz"]}},
+ {d:"2026-11-07",t:"19:00",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Larissa"],Missal:["Anna Laura"],Credência:["Gregório"],Sino:["Eva Maria"],Cruz:["Maria Eva"],Lavabos:["Anitta","João Francisco"]}},
+ {d:"2026-11-08",t:"07:30",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Sophia Trombela"],Missal:["Stephanie"],Credência:["Giovanna"],Sino:["Emily"],Cruz:["Enzo"],Lavabos:["Isabella","João Vitor"]}},
+ {d:"2026-11-08",t:"09:30",c:"32º Domingo do Tempo Comum",loc:"Santo Expedito",lit:"verde",r:{Cerimoniário:["Milena"],Missal:["Mariana"],Credência:["Sophia"],Sino:["Davi"],Cruz:["Kevilly"],Lavabos:["Melissa","Alice R"]}},
+ {d:"2026-11-08",t:"19:00",c:"32º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Ana Clara"],Missal:["Vinicius"],Credência:["Carlos"],Sino:["Vitor"],Cruz:["Lucca"],Lavabos:["Alice H","João Gabriel"]}},
+ {d:"2026-11-14",t:"19:00",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Luis"],Missal:["Giovanna"],Credência:["Anna Laura"],Sino:["Alice H"],Cruz:["João Gabriel"],Lavabos:["Ana Beatriz","Henrique"]}},
+ {d:"2026-11-15",t:"07:30",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:["Sophia Trombela"],Missal:["Gregório"],Credência:["Sophia"],Sino:["Sofia"],Cruz:["João Vitor"],Lavabos:["Ana Rita","João Francisco"]}},
+ {d:"2026-11-15",t:"09:30",c:"33º Domingo do Tempo Comum",loc:"Santo Expedito",lit:"verde",r:{Cerimoniário:["Ana Clara"],Missal:["Mariana"],Credência:["Stephanie"],Sino:["Isabella"],Cruz:["Vitor"],Lavabos:["Enzo","João Francisco"]}},
+ {d:"2026-11-15",t:"19:00",c:"33º Domingo do Tempo Comum",lit:"verde",r:{Cerimoniário:[VAZIO],Missal:["Vinicius"],Credência:["Carlos"],Sino:["Davi"],Cruz:["Melissa"],Lavabos:["Eva Maria","Maria Eva"]}},
+ {d:"2026-11-21",t:"19:00",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Luis"],Turíbulo:["Mariana"],Naveta:["Kevilly"],Missal:["Carlos"],Credência:["Vinicius"],Sino:["Henrique"],Cruz:["Ana Beatriz"],Lavabos:["João Vitor","João Francisco"]}},
+ {d:"2026-11-22",t:"07:30",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Larissa"],Turíbulo:["Anna Laura"],Naveta:["Alice H"],Missal:["Danilly"],Credência:["Gregório"],Sino:["Anitta"],Cruz:["Gabriel"],Lavabos:["Isabella","Emily"]}},
+ {d:"2026-11-22",t:"09:30",c:"Cristo Rei do Universo",loc:"Santo Expedito",lit:"branco",r:{Cerimoniário:["Milena"],Turíbulo:["Larissa"],Naveta:["Melissa"],Missal:["Stephanie"],Credência:[VAZIO],Sino:["Kevilly"],Cruz:["Davi"],Lavabos:["Enzo","Davi"]}},
+ {d:"2026-11-22",t:"19:00",c:"Cristo Rei do Universo",lit:"branco",r:{Cerimoniário:["Sophia"],Turíbulo:["Ana Clara"],Naveta:["Vitor"],Missal:["Sophia"],Credência:[ESC],Sino:["Sofia"],Cruz:["Lucca"],Lavabos:["Helena","Sofia"]}},
+ {d:"2026-11-28",t:"19:00",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Milena"],Missal:["Danilly"],Credência:["Gregório"],Sino:["Alice R"],Cruz:["Alice H"],Lavabos:["Gabriel","Anitta"]}},
+ {d:"2026-11-29",t:"07:30",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Luis"],Missal:["Vinicius"],Credência:["Gregório"],Sino:["João Vitor"],Cruz:["João Francisco"],Lavabos:["João Gabriel","Vitor"]}},
+ {d:"2026-11-29",t:"09:30",c:"Celebração da Palavra",loc:"Santo Expedito",lit:"roxo",r:{Cerimoniário:["Larissa"],Missal:["Anna Laura"],Credência:["Sophia"],Cruz:["Melissa"],Lavabos:["Davi","Sofia"]}},
+ {d:"2026-11-29",t:"19:00",c:"1º Domingo do Advento",lit:"roxo",r:{Cerimoniário:["Ana Clara"],Missal:["Stephanie"],Credência:["Mariana"],Sino:["Isabella"],Cruz:["Enzo"],Lavabos:["Ana Rita","Sara"]}}
+];
+M.forEach((m,i)=>m.id="m"+i);
+const ORDER=["Cerimoniário","Turíbulo","Naveta","Tochas","Missal","Credência","Sino","Cruz","Lavabos"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DOWL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MON=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const hm=t=>t.replace(":00","h").replace(":","h");
+const now=new Date(); const todayS=ymd(now);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let person="Ana Rita", onlyMe=false;
+try{const s=localStorage.getItem("escala-pessoa");if(s)person=s;}catch(e){}
+
+const people=[...new Set(M.flatMap(m=>Object.values(m.r).flat()).filter(n=>n!==ESC&&n!==VAZIO))].sort((a,b)=>a.localeCompare(b,"pt"));
+if(!people.includes(person))person="Ana Rita";
+const sel=document.getElementById("pessoa");
+sel.innerHTML=people.map(p=>`<option${p===person?" selected":""}>${esc(p)}</option>`).join("");
+
+const rolesOf=(m,p)=>ORDER.filter(r=>(m.r[r]||[]).includes(p));
+const isPast=m=>{const[h,mi]=m.t.split(":").map(Number);const d=pd(m.d);d.setHours(h,mi);return d.getTime()+90*60000<now.getTime()};
+const shortC=c=>c.replace(" do Tempo Comum"," TC").replace(" (Solenidade)","");
+
+function rolesHTML(m){
+  return `<dl class="roles">`+ORDER.filter(r=>m.r[r]).map(r=>`<dt>${r}</dt><dd>${m.r[r].map(n=>n===ESC?`<span class="esc">cerimoniário escalado</span>`:n===VAZIO?`<span class="esc">a definir</span>`:n===person?`<span class="me">${esc(n)}</span>`:esc(n)).join(", ")}</dd>`).join("")+`</dl>`;
+}
+function relLabel(m){
+  const d=pd(m.d), t=pd(todayS); const diff=Math.round((d-t)/864e5);
+  if(isPast(m))return "Já aconteceu"; if(diff===0)return "Hoje"; if(diff===1)return "Amanhã"; return `Em ${diff} dias`;
+}
+
+function renderFocus(){
+  document.querySelectorAll("#fname,#lgname,#tname,#pname").forEach(e=>e.textContent=person);
+  const mine=M.filter(m=>rolesOf(m,person).length);
+  document.getElementById("fcount").textContent=mine.length===1?"1 missa":`${mine.length} missas`;
+  const box=document.getElementById("fcards");
+  if(!mine.length){box.innerHTML=`<p class="empty">Sem missas nesta escala.</p>`;return;}
+  box.innerHTML=mine.map(m=>{const d=pd(m.d);const roles=rolesOf(m,person);
+    return `<article class="fcard${isPast(m)?" past":""}">
+      <div class="when">${relLabel(m)}</div>
+      <div class="fdate"><b>${DOWL[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}</b><span>${hm(m.t)}</span></div>
+      <div class="fcele">${esc(m.c)}${m.loc?" · "+esc(m.loc):""}</div>
+      <div class="frole"><small>Função</small>${roles.join(" e ")}</div>
+      ${rolesHTML(m)}
+    </article>`}).join("");
+}
+
+function renderCal(){
+  const start=new Date(2026,9,25), end=new Date(2026,11,5);
+  let h=`<div class="grid" role="grid">`+DOW.map(d=>`<div class="dow">${d}</div>`).join("");
+  let lastMonth=null;
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    const s=ymd(d); const ms=M.filter(m=>m.d===s);
+    const inRange=s>="2026-10-31"&&s<="2026-11-30";
+    const hasMe=ms.some(m=>rolesOf(m,person).length);
+    const lbl=(d.getDate()===1)?`${d.getDate()} ${MON[d.getMonth()]}`:d.getDate();
+    h+=`<div class="day${inRange?"":" out"}${s===todayS?" today":""}${hasMe?" hasme":""}"><span class="num">${lbl}</span>`+
+      ms.map(m=>{const me=rolesOf(m,person).length>0;
+        return `<button class="chip${me?" me":""}" data-id="${m.id}" title="${esc(m.c)}${m.loc?" · "+esc(m.loc):""} · ${hm(m.t)}"><i class="dot ${m.lit}"></i><span class="lbl">${hm(m.t)}${m.loc?'<span class="full"> S. Expedito</span>':""}</span></button>`}).join("")+`</div>`;
+  }
+  h+=`</div>`;
+  const cal=document.getElementById("cal"); cal.innerHTML=h;
+  cal.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    if(onlyMe&&!b.classList.contains("me")){setFilter(false);}
+    const el=document.getElementById(b.dataset.id); if(!el)return;
+    el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }));
+}
+
+function renderAgenda(){
+  const days=[...new Set(M.map(m=>m.d))];
+  document.getElementById("agenda").innerHTML=days.map(s=>{
+    const ms=M.filter(m=>m.d===s&&(!onlyMe||rolesOf(m,person).length)); if(!ms.length)return "";
+    const d=pd(s);
+    return `<div class="dgroup"><div class="dlabel"><b>${d.getDate()} ${MON[d.getMonth()]}</b><span>${DOWL[d.getDay()]}</span></div>
+      <div class="masses">${ms.map(m=>{const roles=rolesOf(m,person);const me=roles.length>0;
+        return `<article class="mass${me?" me":""}${isPast(m)?" past":""}" id="${m.id}">
+          <div class="mhead"><span class="mtime">${hm(m.t)}</span>${me?`<span class="badge">${esc(person.split(" ")[0])} · ${roles.join(", ")}</span>`:""}</div>
+          <div class="mtitle"><i class="dot ${m.lit}"></i>${esc(m.c)}${m.loc?" · "+esc(m.loc):""}</div>
+          ${rolesHTML(m)}</article>`}).join("")}</div></div>`;
+  }).join("");
+}
+
+function setFilter(v){onlyMe=v;document.getElementById("fAll").setAttribute("aria-pressed",String(!v));document.getElementById("fMe").setAttribute("aria-pressed",String(v));renderAgenda();}
+document.getElementById("fAll").onclick=()=>setFilter(false);
+document.getElementById("fMe").onclick=()=>setFilter(true);
+sel.addEventListener("change",()=>{person=sel.value;try{localStorage.setItem("escala-pessoa",person)}catch(e){}renderAll();});
+
+/* ---------- PDF para impressão ---------- */
+const C={hl:[31,79,181],soft:[227,235,251],ink:[29,38,33],muted:[93,106,98],line:[205,213,208],out:[243,245,242],
+  lit:{verde:[47,107,69],branco:[201,162,39],roxo:[107,74,154]}};
+function buildPDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const W=297,H=210,mx=10;
+  const mine=M.filter(m=>rolesOf(m,person).length);
+  const fill=c=>doc.setFillColor(...c), ink=c=>doc.setTextColor(...c), draw=c=>doc.setDrawColor(...c);
+  const font=(st,sz)=>{doc.setFont("helvetica",st);doc.setFontSize(sz);};
+  // cabeçalho
+  ink(C.muted);font("bold",8);doc.text("ESCALA DE COROINHAS E ACÓLITOS · NOVEMBRO 2026",mx,12);
+  ink(C.ink);font("bold",20);doc.text(person,mx,21);
+  font("normal",10);ink(C.muted);
+  doc.text(mine.length? `${mine.length} ${mine.length===1?"missa":"missas"} na escala, destacadas em azul. Detalhes de cada missa na página 2.`:"Sem missas nesta escala.",mx,27);
+  // legenda
+  let lx=W-mx; font("normal",8);
+  [["Finados / Advento","roxo"],["Solenidade / festa","branco"],["Tempo Comum","verde"]].forEach(([t,k])=>{
+    const tw=doc.getTextWidth(t); lx-=tw; ink(C.muted); doc.text(t,lx,26); lx-=3.2; fill(C.lit[k]); doc.circle(lx,25.1,1.1,"F"); lx-=6;});
+  const lt=person+" escalada(o)"; font("bold",8); const tw=doc.getTextWidth(lt); lx-=tw; ink(C.hl); doc.text(lt,lx,26); lx-=4.5; fill(C.hl); doc.roundedRect(lx,23.6,3.2,3.2,.6,.6,"F");
+  // grade
+  const top=32, dowH=6, cols=7, cw=(W-2*mx)/cols, start=new Date(2026,9,25), weeks=6, ch=(H-top-dowH-10)/weeks;
+  font("bold",7.5); ink(C.muted);
+  DOWL.forEach((d,i)=>doc.text(d.toUpperCase(),mx+i*cw+2,top+4.2));
+  draw(C.line); doc.setLineWidth(.2);
+  for(let w=0;w<weeks;w++)for(let i=0;i<cols;i++){
+    const d=new Date(start); d.setDate(d.getDate()+w*7+i); const s=ymd(d);
+    const x=mx+i*cw, y=top+dowH+w*ch;
+    const inRange=s>="2026-10-31"&&s<="2026-11-30";
+    const ms=M.filter(m=>m.d===s), meMs=ms.filter(m=>rolesOf(m,person).length), others=ms.filter(m=>!rolesOf(m,person).length);
+    if(!inRange){fill(C.out);doc.rect(x,y,cw,ch,"F");}
+    else if(meMs.length){fill(C.soft);doc.rect(x,y,cw,ch,"F");}
+    doc.rect(x,y,cw,ch,"S");
+    font("bold",9); ink(inRange?C.ink:[170,178,173]);
+    doc.text(d.getDate()===1?`${d.getDate()} ${MON[d.getMonth()]}`:String(d.getDate()),x+2,y+4.5);
+    if(ms.length){fill(C.lit[ms[0].lit]);doc.circle(x+cw-3,y+3.3,1.1,"F");}
+    let yy=y+7;
+    meMs.forEach(m=>{
+      const roles=rolesOf(m,person).join(" e ");
+      font("normal",6.5); const l2=doc.splitTextToSize(roles+(m.loc?" · "+m.loc:""),cw-6);
+      const bh=4.6+l2.length*2.9;
+      fill(C.hl); doc.roundedRect(x+1.5,yy,cw-3,bh,1,1,"F");
+      ink([255,255,255]); font("bold",9); doc.text(hm(m.t),x+3,yy+3.7);
+      font("normal",6.5); doc.text(l2,x+3,yy+6.6);
+      yy+=bh+1.2;
+    });
+    if(others.length){font("normal",7.5); ink(C.muted); const ol=doc.splitTextToSize(others.map(m=>hm(m.t)+(m.loc?" S. Exp.":"")).join(" · "),cw-4); doc.text(ol,x+2,Math.max(yy+3,y+ch-2.2-(ol.length-1)*3.2),{lineHeightFactor:1.2});}
+  }
+  ink(C.muted);font("normal",7);
+  doc.text("Horários em cinza: outras missas do dia, sem "+person+".",mx,H-4);
+  // página 2: detalhes
+  if(mine.length){
+    doc.addPage();
+    ink(C.muted);font("bold",8);doc.text("DETALHES · "+person.toUpperCase(),mx,12);
+    ink(C.ink);font("bold",16);doc.text("Equipe de cada missa",mx,20);
+    const ncol=3,gap=6,cardW=(W-2*mx-gap*(ncol-1))/ncol;
+    const colY=Array(ncol).fill(27);
+    mine.forEach(m=>{
+      const d=pd(m.d), roles=rolesOf(m,person);
+      const lines=ORDER.filter(r=>m.r[r]).map(r=>[r,m.r[r].map(n=>n===ESC?"cerimoniário escalado":n===VAZIO?"a definir":n).join(", "),m.r[r].includes(person)]);
+      font("normal",8.5);
+      const wrapped=lines.map(([r,v,me])=>[r,doc.splitTextToSize(v,cardW-32),me]);
+      const h=30+wrapped.reduce((a,[,v])=>a+v.length*4,0)+3;
+      let c=colY.indexOf(Math.min(...colY));
+      if(colY[c]+h>H-8){doc.addPage();colY.fill(14);c=0;}
+      const x=mx+c*(cardW+gap), y=colY[c];
+      draw(C.hl);doc.setLineWidth(.5);fill(C.soft);doc.roundedRect(x,y,cardW,h,2,2,"FD");
+      ink(C.ink);font("bold",12);doc.text(`${DOWL[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`,x+4,y+7);
+      font("bold",12);doc.text(hm(m.t),x+cardW-4,y+7,{align:"right"});
+      font("normal",8.5);ink(C.muted);doc.text(m.c+(m.loc?" · "+m.loc:""),x+4,y+12,{maxWidth:cardW-8});
+      fill(C.hl);doc.roundedRect(x+4,y+15,cardW-8,9,1.2,1.2,"F");
+      ink([255,255,255]);font("normal",6.5);doc.text("FUNÇÃO",x+6,y+18.6);
+      font("bold",10);doc.text(roles.join(" e "),x+6,y+22.4);
+      let yy=y+29.5;
+      wrapped.forEach(([r,v,me])=>{
+        font("normal",8.5);ink(C.muted);doc.text(r,x+4,yy);
+        font(me?"bold":"normal",8.5);ink(me?C.hl:C.ink);doc.text(v,x+30,yy);
+        yy+=v.length*4;
+      });
+      colY[c]+=h+gap;
+    });
+  }
+  return doc.output("arraybuffer");
+}
+const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let dlPromise=null;
+try{dlPromise=window.claude?.use?window.claude.use("downloads"):null;}catch(e){dlPromise=null;}
+document.getElementById("printBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("printBtn"), msg=document.getElementById("printMsg");
+  msg.textContent="";
+  const dl=dlPromise?await dlPromise.catch(()=>null):null;
+  if(!dl||!window.jspdf){ window.print(); return; }
+  btn.disabled=true; msg.textContent="Gerando PDF…";
+  try{
+    const data=buildPDF();
+    await dl.save({filename:`Escala-Novembro-${slug(person)}.pdf`,data});
+    msg.textContent="PDF salvo. Abra o arquivo e mande imprimir.";
+  }catch(e){
+    msg.textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível gerar o PDF aqui. Tente de novo em instantes.";
+  }finally{btn.disabled=false;}
+});
+function renderAll(){renderFocus();renderCal();renderAgenda();}
+renderAll();
+</script>
+
+</body></html>
